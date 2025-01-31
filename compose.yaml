@@ -1,0 +1,12 @@
+services:
+  practice_cicd_db:
+    image: mysql:8.0
+    container_name: practice_cicd_db
+    ports:
+      - 3310:3306
+    volumes:
+      - .:/src:ro
+      - ./_docker:/docker-entrypoint-initdb.d:ro
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+    restart: always
