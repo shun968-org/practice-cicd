@@ -13,6 +13,5 @@ jobs:
     steps:
       - run: |
           echo "hello world 2"
-          git log -1
           tree -a .
       - uses: actions/checkout@v4 # call action
