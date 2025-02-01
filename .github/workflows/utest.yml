@@ -1,0 +1,15 @@
+name: UTest
+on:
+  pull_request:
+    # paths: : どのファイルが変更された時にワークフローを実行するか
+    # goディレクトリ以下にある任意の.goファイルが変更された場合のみワークフロー実行
+    paths: ['go/**/*.go']
+jobs:
+  test: # job id
+    runs-on: ubuntu-latest # runner
+    steps:
+      - uses: actions/checkout@v4  # checkout : リポジトリからソースをチェックアウト(読み込み)
+      - uses: actions/setup-go@v5  # 言語セットアップ
+        with:
+          go-version: '1.23.4'
+      - run: go test go/... -cover # go/ディレクトリ以下のテストコード全実行+カバレッジ計測
