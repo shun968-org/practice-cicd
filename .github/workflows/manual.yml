@@ -7,6 +7,12 @@ on:
         default: Hello
         required: true
         description: A cheerful word
+      greeting_items:  # 入力パラメータ名
+        type: choice  # data type
+        options:
+         - hello
+         - bye
+        default: bye
 jobs:
   run:
     runs-on: ubuntu-latest
