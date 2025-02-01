@@ -1,0 +1,18 @@
+name: Hello # workflow
+on: [push, pull_request] # event
+jobs:
+
+  hello1: # job id
+    runs-on: ubuntu-latest # runner (execute on ubuntu)
+    steps:
+      - run: echo "hello world 1"
+      - uses: actions/checkout@v4 # call action
+
+  hello2: # job id
+    runs-on: ubuntu-latest # runner (execute on ubuntu)
+    steps:
+      - run: |
+          echo "hello world 2"
+          git log -1
+          tree -a .
+      - uses: actions/checkout@v4 # call action
