@@ -1,15 +1,19 @@
 name: UTest
 run-name: Run by @${{ github.actor }} # ワークフロー実行名
-#on:
-#  pull_request:
-#    # paths: : どのファイルが変更された時にワークフローを実行するか
-#    # 任意の.goファイルが変更された場合のみワークフロー実行
-#    paths: ['./**/*.go']
-on: push
+on:
+  pull_request:
+    # paths: : どのファイルが変更された時にワークフローを実行するか
+    # 任意の.goファイルが変更された場合のみワークフロー実行
+    paths: ['./**/*.go']
 
 jobs:
   test: # job id
     runs-on: ubuntu-latest # runner
+
+    # ワークフローのタイムアウトを1分に設定
+    # デフォルトタイムアウト=360分で、無限ループなど発生すると6時間分の無料枠を食い潰してしまう
+    timeout-minutes: 1
+
     steps:
       - uses: actions/checkout@v4  # checkout : リポジトリからソースをチェックアウト(読み込み)
       - uses: actions/setup-go@v5  # 言語セットアップ
