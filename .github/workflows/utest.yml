@@ -8,7 +8,10 @@ on:
 
 # concurrencyグループの値が同じワークフローは、同一グループとみなされる
 # -> 同一グループのワークフローはGitHub Actionsにより多重起動が抑制される
-concurrency: ${{ github.workflow }} # concurrencyグループへワークフロー名を指定
+# concurrencyグループの値が同じワークフローが同時実行された際、古いワークフローをキャンセル
+concurrency:
+  group: ${{ github.workflow }} # concurrencyグループへワークフロー名を指定
+  cancel-in-progress: true
 
 # stepごとにshell設定するのは大変なのでデフォルトでbashを指定
 #    bashはデフォルトでパイプ処理中のエラーを無視する
