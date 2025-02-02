@@ -1,11 +1,10 @@
 name: UTest
 run-name: Run by @${{ github.actor }} # ワークフロー実行名
-#on:
-#  pull_request:
-#    # paths: : どのファイルが変更された時にワークフローを実行するか
-#    # 任意の.goファイルが変更された場合のみワークフロー実行
-#    paths: ['./**/*.go']
-on: push
+on:
+  pull_request:
+    # paths: : どのファイルが変更された時にワークフローを実行するか
+    # 任意の.goファイルが変更された場合のみワークフロー実行
+    paths: ['./**/*.go']
 
 jobs:
   test: # job id
