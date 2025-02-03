@@ -10,7 +10,7 @@ package calculator
 //   - "odd": nが奇数の場合
 func EvenOrOdd(n int) string {
 	if n%2 == 0 {
-		return "even"aaa
+		return "even"
 	} else {
 		return "odd"
 	}
