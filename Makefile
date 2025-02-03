@@ -12,3 +12,6 @@ doc:
 	godoc -http=:6060
 install:
 	go install golang.org/x/tools/cmd/godoc@latest
+	brew install golangci-lint
+lint:
+	golangci-lint run --config=.golangci.yml ./...
