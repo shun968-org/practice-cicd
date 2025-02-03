@@ -28,7 +28,7 @@ jobs:
 
     # ワークフローのタイムアウトを1分に設定
     # デフォルトタイムアウト=360分で、無限ループなど発生すると6時間分の無料枠を食い潰してしまう
-    timeout-minutes: 1
+    timeout-minutes: 5
 
     steps:
       - uses: actions/checkout@v4  # checkout : リポジトリからソースをチェックアウト(読み込み)
