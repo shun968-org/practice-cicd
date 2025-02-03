@@ -37,9 +37,18 @@ jobs:
         uses: actions/setup-go@v4
         with:
           go-version: 1.23.4
+          cache: true
+
+      # 依存関係のインストールを追加
+      - name: Install dependencies
+        run: |
+          go mod tidy
 
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v3
         with:
           version: latest
           args: ./...
+          # キャッシュ関連のエラーを回避
+          skip-pkg-cache: true
+          skip-build-cache: true
