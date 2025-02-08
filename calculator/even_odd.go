@@ -15,19 +15,3 @@ func EvenOrOdd(n int) string {
 		return "odd"
 	}
 }
-
-// IsEven は与えられた整数が偶数かどうかを判定します。
-//
-// Parameters:
-//   - n: 判定対象の整数
-//
-// Returns:
-//   - bool: nが偶数の場合はtrue、奇数の場合はfalse
-//
-// Example:
-//
-//	IsEven(2) // returns true
-//	IsEven(3) // returns false
-func IsEven(n int) bool {
-	return n%2 == 0
-}
