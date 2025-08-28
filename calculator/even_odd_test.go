@@ -41,3 +41,24 @@ func TestIsEven(t *testing.T) {
 		})
 	}
 }
+
+func TestIsPositive(t *testing.T) {
+	tests := []struct {
+		title  string
+		input  int
+		expect bool
+	}{
+		{title: "positive", input: 1, expect: true},
+		{title: "zero", input: 0, expect: false},
+		{title: "negative", input: -1, expect: false},
+		{title: "large positive", input: 100, expect: true},
+		{title: "large negative", input: -100, expect: false},
+	}
+
+	for _, test := range tests {
+		t.Run(test.title, func(t *testing.T) {
+			actual := IsPositive(test.input)
+			assert.Equal(t, test.expect, actual)
+		})
+	}
+}
