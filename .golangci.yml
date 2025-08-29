@@ -1,10 +1,26 @@
-linters:
-  disable-all: true
+version: "1.0"
 
-  # Enable specific linter
-  # https://golangci-lint.run/usage/linters/#enabled-by-default
+run:
+  timeout: 5m
+  go: "1.22"
+
+linters:
   enable:
   - gofmt
   - govet
   - errcheck
   - staticcheck
+  - gosimple
+  - ineffassign
+  - unused
+  - misspell
+  - gosec
+  - gocyclo
+  - dupl
+  - goconst
+  - gocritic
+  - goimports
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
